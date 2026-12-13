@@ -3,177 +3,303 @@
   "type": "device",
   "name": "Windhager myComfort",
   "description": {
-    "en": "Chaudières Windhager",
-    "fr": "Intégration Windhager myComfort pour Gladys Assistant.",
-    "de": "Windhager myComfort-Integration für Gladys Assistant.",
-    "es": "Integración de Windhager myComfort para Gladys Assistant."
+    "en": "Monitor your Windhager boiler: temperatures, burner, alarms",
+    "fr": "Suivez votre chaudière Windhager : températures, brûleur, alarmes",
+    "de": "Windhager-Kessel überwachen: Temperaturen, Brenner, Alarme",
+    "es": "Supervise su caldera Windhager: temperaturas, quemador, alarmas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-windhager-mycomfort:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-windhager-mycomfort/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the address of your myComfort gateway (RC7030) on your home network and the credentials of its web interface.",
+        "fr": "Indiquez l'adresse de votre passerelle myComfort (RC7030) sur le réseau local et les identifiants de son interface web.",
+        "de": "Geben Sie die Adresse Ihres myComfort-Gateways (RC7030) im Heimnetz und die Zugangsdaten der Weboberfläche ein.",
+        "es": "Indique la dirección de su pasarela myComfort (RC7030) en la red local y las credenciales de su interfaz web."
+      }
     },
     {
-      "key": "latitude",
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Gateway address",
+        "fr": "Adresse de la passerelle",
+        "de": "Gateway-Adresse",
+        "es": "Dirección de la pasarela"
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 80,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "User name",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the boiler is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de la chaudière, en secondes (une minute minimum).",
+        "de": "Wie oft der Kessel gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la caldera, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "burner_state_changed",
+      "label": {
+        "en": "Burner started or stopped",
+        "fr": "Brûleur démarré ou arrêté",
+        "de": "Brenner gestartet oder gestoppt",
+        "es": "Quemador encendido o apagado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The burner of a boiler switched on or off.",
+        "fr": "Le brûleur d'une chaudière s'est allumé ou éteint.",
+        "de": "Der Brenner eines Kessels hat sich ein- oder ausgeschaltet.",
+        "es": "El quemador de una caldera se encendió o se apagó."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Boiler",
+            "fr": "Chaudière",
+            "de": "Kessel",
+            "es": "Caldera"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "burner_active",
+          "type": "boolean",
+          "label": {
+            "en": "Burner running",
+            "fr": "Brûleur en marche",
+            "de": "Brenner läuft",
+            "es": "Quemador en marcha"
+          }
+        },
+        {
+          "key": "modulation",
+          "type": "number",
+          "label": {
+            "en": "Boiler output (%)",
+            "fr": "Puissance de la chaudière (%)",
+            "de": "Kesselleistung (%)",
+            "es": "Potencia de la caldera (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "boiler_alarm_changed",
+      "label": {
+        "en": "Boiler alarm raised or cleared",
+        "fr": "Alarme de chaudière levée ou effacée",
+        "de": "Kesselalarm ausgelöst oder gelöscht",
+        "es": "Alarma de caldera activada o borrada"
+      },
+      "description": {
+        "en": "A boiler raised an alarm, or its alarm was cleared.",
+        "fr": "Une chaudière a levé une alarme, ou son alarme a disparu.",
+        "de": "Ein Kessel hat einen Alarm ausgelöst oder der Alarm wurde gelöscht.",
+        "es": "Una caldera activó una alarma o su alarma se borró."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Boiler",
+            "fr": "Chaudière",
+            "de": "Kessel",
+            "es": "Caldera"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "alarm_active",
+          "type": "boolean",
+          "label": {
+            "en": "Alarm active",
+            "fr": "Alarme active",
+            "de": "Alarm aktiv",
+            "es": "Alarma activa"
+          }
+        },
+        {
+          "key": "alarm_code",
+          "type": "number",
+          "label": {
+            "en": "Alarm code",
+            "fr": "Code d'alarme",
+            "de": "Alarmcode",
+            "es": "Código de alarma"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_boiler",
+      "label": {
+        "en": "Read a boiler now",
+        "fr": "Lire une chaudière maintenant",
+        "de": "Kessel jetzt lesen",
+        "es": "Leer una caldera ahora"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the boiler immediately and return its main values.",
+        "fr": "Lit la chaudière immédiatement et renvoie ses valeurs principales.",
+        "de": "Liest den Kessel sofort und liefert die wichtigsten Werte.",
+        "es": "Lee la caldera de inmediato y devuelve sus valores principales."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Boiler",
+            "fr": "Chaudière",
+            "de": "Kessel",
+            "es": "Caldera"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "boiler_temperature",
+          "type": "number",
+          "label": {
+            "en": "Boiler temperature",
+            "fr": "Température de la chaudière",
+            "de": "Kesseltemperatur",
+            "es": "Temperatura de la caldera"
+          }
+        },
+        {
+          "key": "burner_active",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Burner running",
+            "fr": "Brûleur en marche",
+            "de": "Brenner läuft",
+            "es": "Quemador en marcha"
+          }
+        },
+        {
+          "key": "alarm_active",
+          "type": "boolean",
+          "label": {
+            "en": "Alarm active",
+            "fr": "Alarme active",
+            "de": "Alarm aktiv",
+            "es": "Alarma activa"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "boiler_status",
+      "label": {
+        "en": "Boiler status",
+        "fr": "État de la chaudière",
+        "de": "Kesselstatus",
+        "es": "Estado de la caldera"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Boiler and setpoint temperatures, burner and alarm state.",
+        "fr": "Températures chaudière et consigne, état du brûleur et alarme.",
+        "de": "Kessel- und Solltemperatur, Brenner- und Alarmstatus.",
+        "es": "Temperaturas de caldera y consigna, estado del quemador y alarma."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 30
     }
   ]
 }

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2a37"/>
+      <stop offset="1" stop-color="#3a1f1a"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e30613"/>
+      <stop offset="1" stop-color="#ffb000"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- boiler body -->
+  <rect x="300" y="80" width="200" height="250" rx="22" fill="#f2f4f7"/>
+  <rect x="325" y="108" width="150" height="62" rx="10" fill="#1f2a37"/>
+  <circle cx="360" cy="139" r="10" fill="#4ade80"/>
+  <rect x="385" y="131" width="68" height="16" rx="8" fill="#9aa5b1"/>
+  <rect x="325" y="270" width="150" height="26" rx="8" fill="#d7dce2"/>
+  <!-- flame -->
+  <path d="M400 190 C 345 225 350 262 400 262 C 450 262 455 225 400 190 Z" fill="url(#flame)"/>
+  <path d="M400 222 C 378 238 382 256 400 256 C 418 256 422 238 400 222 Z" fill="#ffe08a"/>
+  <!-- pipes -->
+  <rect x="270" y="300" width="30" height="14" fill="#e30613"/>
+  <rect x="500" y="300" width="30" height="14" fill="#6fb3ff"/>
+  <text x="400" y="420" font-family="DejaVu Sans, Arial, sans-serif" font-size="62" font-weight="700" fill="#ffffff" text-anchor="middle">Windhager</text>
+  <text x="400" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#ffb000" text-anchor="middle">myComfort</text>
+</svg>

@@ -1,6 +1,6 @@
 # Windhager myComfort
 
-Chaudières Windhager
+Monitor a Windhager boiler (pellets, wood, gas, oil) from Gladys: temperatures, burner, alarms and operating hours, read from your myComfort gateway (RC7030) on the home network.
 
 ## Installation
 
@@ -10,11 +10,23 @@ Chaudières Windhager
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in the **gateway address** (IP of the myComfort gateway on your network), the **port** (80 by default), the **user name** and the **password** of its web interface, and the refresh interval (one minute minimum). Click **Test the connection**: the number of boilers found is shown. Then open the **Discovery** tab and add your boiler.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each boiler becomes one device with: boiler temperature, setpoint, boiler output (%), burner running, alarm, number of burner starts and operating time. Values are read at the interval you chose.
+
+## Scenes and dashboards
+
+- **Triggers**: _Burner started or stopped_ and _Boiler alarm raised or cleared_ (variables: burner state, output, alarm code).
+- **Action**: _Read a boiler now_ returns the boiler temperature, the burner state and the alarm state.
+- **Widget** _Boiler status_: boiler and setpoint temperatures, burner and alarm state, and a refresh button.
+
+## Limits
+
+- The integration talks to the gateway on your local network only (no Windhager cloud account is used) and only reads: it never changes a setting of the boiler.
+- The gateway API is reverse-engineered from the community client [mycomfortclient](https://github.com/sarabanjina/mycomfortclient), tested on a BioWIN II. Other models may expose fewer values: an unavailable value is simply not published.
+- Using the Windhager app can change the gateway's local password: update it here if the connection test is refused.
 
 ## Help
 

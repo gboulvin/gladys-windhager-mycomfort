@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Windhager myComfort integration, created from the Gladys JavaScript template.
+- Boiler device read from the myComfort gateway (Digest authentication): boiler temperature, setpoint, output, burner, alarm, burner starts and operating time.
+- Scene triggers `burner_state_changed` and `boiler_alarm_changed`, scene action `refresh_boiler`, dashboard widget `boiler_status`.
+- "Test the connection" button in the Configuration screen.
+- Manifest texts and documentation in English, French, German and Spanish.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demonstration devices, weather provider, scenes and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-windhager-mycomfort/commits/main
